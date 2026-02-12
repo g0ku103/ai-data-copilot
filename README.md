@@ -22,3 +22,6 @@ An interactive data analysis and cleaning platform built with Streamlit.
 ## Run locally
 pip install -r requirements.txt
 streamlit run frontend/app.py
+
+
+Try live: https://ai-data-copilot-gamhzmi3xx7mxyhaqthnyr.streamlit.app/
