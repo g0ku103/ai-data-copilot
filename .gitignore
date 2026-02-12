@@ -1,5 +1,20 @@
-.env
+# Python
 venv/
-data/
 __pycache__/
 *.pyc
+
+# Environment
+.env
+
+# Data files
+data/
+*.csv
+*.xlsx
+*.pdf
+
+# Streamlit cache
+.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db
