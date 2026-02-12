@@ -7,7 +7,11 @@ from openai import RateLimitError
 
 load_dotenv()
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+api_key = os.getenv("OPENAI_API_KEY")
+
+client = None
+if api_key:
+    client = OpenAI(api_key=api_key)
 
 
 def dataframe_context(df):
@@ -29,9 +33,15 @@ def dataframe_context(df):
 
 
 def ask_llm(question: str, df):
-    context = dataframe_context(df)
 
-    prompt = f"""
+    # If no API key → disable safely
+    if client is None:
+        return "⚠️ AI disabled (no API key configured)."
+
+    try:
+        context = dataframe_context(df)
+
+        prompt = f"""
 You are a helpful data analyst.
 
 Dataset summary:
@@ -43,7 +53,6 @@ User question:
 Answer clearly and concisely.
 """
 
-    try:
         response = client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[{"role": "user", "content": prompt}],
@@ -53,7 +62,7 @@ Answer clearly and concisely.
         return response.choices[0].message.content
 
     except RateLimitError:
-        return "⚠️ Demo mode: AI disabled (no credits). Example insight: Dataset has 5k rows and low missing values."
+        return "⚠️ Demo mode: AI disabled (no credits)."
 
     except Exception as e:
         return f"⚠️ AI service temporarily unavailable.\n\nError: {str(e)}"
